@@ -9,26 +9,35 @@ import ProfileEdit from "./pages/ProfileEdit";
 import Reservation from "./pages/Reservation";
 import { getMyProfile } from "./services/api";
 
+// Appコンポーネント本体
 const App: React.FC = () => {
-  const [authed, setAuthed] = useState(false);
+  const [authed, setAuthed] = useState<boolean>(false);
 
   useEffect(() => {
     // 認証状態チェック
-    getMyProfile().then((profile) => setAuthed(!!profile));
+    // getMyProfile()が失敗した場合も安全にfalseへ
+    getMyProfile()
+      .then((profile) => setAuthed(Boolean(profile)))
+      .catch(() => setAuthed(false));
   }, []);
 
   return (
     <BrowserRouter>
       <Routes>
+        {/* ログインページ。ログイン成功時に認証状態更新 */}
         <Route path="/login" element={<Login onLogin={() => setAuthed(true)} />} />
-        <Route path="/" element={authed ? <Dashboard /> : <Navigate to="/login" />} />
-        <Route path="/application" element={authed ? <Application /> : <Navigate to="/login" />} />
-        <Route path="/match" element={authed ? <MatchResult /> : <Navigate to="/login" />} />
-        <Route path="/history" element={authed ? <History /> : <Navigate to="/login" />} />
-        <Route path="/profile" element={authed ? <ProfileEdit /> : <Navigate to="/login" />} />
-        <Route path="/reservation" element={authed ? <Reservation /> : <Navigate to="/login" />} />
+        {/* 以下、認証済みなら各ページ、未認証ならログイン画面へリダイレクト */}
+        <Route path="/" element={authed ? <Dashboard /> : <Navigate to="/login" replace />} />
+        <Route path="/application" element={authed ? <Application /> : <Navigate to="/login" replace />} />
+        <Route path="/match" element={authed ? <MatchResult /> : <Navigate to="/login" replace />} />
+        <Route path="/history" element={authed ? <History /> : <Navigate to="/login" replace />} />
+        <Route path="/profile" element={authed ? <ProfileEdit /> : <Navigate to="/login" replace />} />
+        <Route path="/reservation" element={authed ? <Reservation /> : <Navigate to="/login" replace />} />
+        {/* 存在しないパスはログインへ */}
+        <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </BrowserRouter>
   );
 };
+
 export default App;
