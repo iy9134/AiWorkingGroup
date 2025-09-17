@@ -1,0 +1,196 @@
+/* 共通 */
+body {
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  background: #f5f7fa;
+  margin: 0;
+}
+
+/* 画面切り替え用 */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* 共通ヘッダー */
+.common-header {
+  width: 100%;
+  background: #2876e0;
+  color: #fff;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+.app-title { font-size: 1.3em; font-weight: bold; margin-right: 16px; }
+.header-user { margin-right: 16px; }
+#settings-btn, #logout-btn { margin-left: 8px; }
+
+/* 共通フッター */
+.common-footer {
+  width: 100%;
+  background: #eaf2fb;
+  color: #333;
+  text-align: center;
+  padding: 12px 0;
+  font-size: 0.98em;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+}
+
+/* トースト通知 */
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 80px;
+  min-width: 180px;
+  background: #2876e0;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px #bbb;
+  font-size: 1em;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 1000;
+}
+
+/* モーダル */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1010;
+  left: 0; top: 0; width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.3);
+  justify-content: center;
+  align-items: center;
+}
+.modal.active { display: flex; }
+.modal-content {
+  background: #fff; padding: 32px 24px; border-radius: 10px; text-align: center; min-width: 240px;
+  box-shadow: 0 2px 6px #aaa;
+}
+
+/* ログイン画面 */
+.login-container {
+  width: 350px; margin: 60px auto; padding: 32px; background: #fff;
+  border-radius: 8px; box-shadow: 0 2px 6px #ccc; text-align: center;
+}
+.logo { width: 80px; margin-bottom: 16px; }
+.btn-primary { background: #2876e0; color: #fff; border: none; border-radius: 4px; padding: 10px 0; width: 100%; font-weight: bold; cursor: pointer; }
+.forgot-link { font-size: 0.95em; margin-top: 12px; display: block; color: #2876e0; }
+
+/* ログインフォームのラベル/入力欄縦並び */
+.login-container form label,
+.login-container form input,
+.login-container form .error-message {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.login-container form label {
+  margin-top: 12px;
+  margin-bottom: 4px;
+  font-size: 1em;
+}
+.login-container form input {
+  margin-bottom: 4px;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #bbcbe8;
+}
+.login-container form .error-message {
+  color: #e02828;
+  font-size: 0.95em;
+  margin-bottom: 4px;
+}
+.login-container form .info-message {
+  color: #2876e0;
+  font-size: 0.95em;
+  margin-bottom: 4px;
+}
+.reset-form {
+  margin-top: 16px;
+}
+
+/* ダッシュボード */
+header, .common-header {
+  display: flex; align-items: center; gap: 12px;
+  background: #2876e0; color: #fff; padding: 12px 20px;
+  border-radius: 8px 8px 0 0;
+}
+.profile-icon { width: 48px; height: 48px; border-radius: 50%; }
+.status { margin: 18px 0; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.count { font-size: 1.2em; }
+.count-note { font-size: 0.95em; color: #555; margin-top: 6px; margin-bottom: 10px; }
+.btn-secondary { background: #a7c6f8; color: #333; border: none; border-radius: 4px; padding: 8px 18px; margin-right: 8px; cursor: pointer; }
+.unmatched ul { padding-left: 18px; }
+.reservation { background: #eaf2fb; padding: 10px; border-radius: 6px; }
+
+/* 利用申請・予約画面 */
+.reservation-form {
+  max-width: 420px; margin: 28px auto; background: #fff; padding: 28px; border-radius: 8px; box-shadow: 0 1px 5px #c7d2e8;
+}
+.reservation-form label { display: block; margin: 10px 0 5px; }
+.reservation-form input, .reservation-form select, .reservation-form textarea {
+  width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #bbcbe8; margin-bottom: 12px;
+}
+.reservation-form .remaining { color: #2876e0; font-weight: bold; margin: 8px 0 14px; }
+.reservation-form .error-message { color: #e02828; font-size: 0.98em; margin-top: 8px; display: none; }
+.slots-list { background: #f5f7fa; padding: 8px 16px; border-radius: 6px; margin-top: 10px; margin-bottom: 10px;}
+.slots-list h3 { font-size: 1.05em; margin-top: 0; margin-bottom: 6px; }
+.slots-list ul { margin: 0; padding-left: 16px; }
+
+/* マッチング結果通知・会話支援UI */
+.matching-result { padding: 24px; background: #fff; border-radius: 8px; max-width: 480px; margin: 24px auto; }
+.pair-info { margin-bottom: 18px; }
+.message-form { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;}
+.report-btn { background: #e02828; color: #fff; }
+.topic-list ul { margin-left: 16px; }
+.topic-list button { margin-right: 8px; margin-top: 8px; }
+
+/* 利用履歴・ペア管理画面 */
+.history-filter {
+  margin-bottom: 10px;
+  font-size: 0.98em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+.history table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+.history th, .history td { padding: 8px; border: 1px solid #dbe3f3; }
+.unmatched ul { list-style: none; padding: 0; }
+.error-message { color: #e02828; font-size: 0.98em; margin-top: 8px; display: none; }
+
+/* プロフィール編集・自己紹介カード */
+.profile-form { max-width: 400px; margin: 22px auto; background: #f9fbfd; padding: 24px; border-radius: 8px; box-shadow: 0 1px 4px #b5c8e1; }
+.card { background: #fff; padding: 18px; border-radius: 8px; box-shadow: 0 1px 4px #b5c8e1; margin-top: 16px; }
+.profile-form label { margin-top: 10px; margin-bottom: 5px; }
+.profile-form input[type="file"] { margin-bottom: 8px; }
+.profile-icon { width: 48px; height: 48px; border-radius: 50%; }
+.profile-form .error-message { color: #e02828; font-size: 0.95em; margin-bottom: 4px; }
+
+/* 予約枠管理・リマインダー設定 */
+.reminder { max-width: 400px; margin: 24px auto; background: #fff; padding: 22px; border-radius: 8px; }
+.time-list div { margin-bottom: 10px; }
+.btn-danger { background: #e02828; color: #fff; border: none; border-radius: 4px; padding: 8px 18px; cursor: pointer; }
+.reminder-setting { margin-top: 14px; }
+.notice { color: #2876e0; font-size: 0.96em; margin-left: 8px; }
+.reminder-setting label { margin-right: 12px; }
+
+/* その他 */
+.info-message { color: #2876e0; font-size: 0.98em; margin-top: 6px; display: block; }
+
+/* レスポンシブ設計 */
+@media (max-width: 600px) {
+  .login-container, .dashboard, .reservation-form, .matching-result, .profile-form, .card, .reminder { width: 95%; margin: 10px auto; }
+  header, .common-header, .status, .message-form, .history-filter { flex-direction: column; gap: 5px; }
+  table, th, td { font-size: 0.95em; }
+  .common-footer { position: static; }
+}
+
+/* 追加: .modal, .toast 表示制御（例: activeクラスで表示） */
+.modal { display: none; }
+.modal.active { display: flex; }
+.toast.show { opacity: 1; }
